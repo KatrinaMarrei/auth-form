@@ -1,0 +1,55 @@
+name: Проверки
+
+on:
+  push:
+    branches: [main, project]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - run: node --check native/core.js
+      - run: node --check native/main.js
+
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [with-infrastructure, framework]
+    defaults:
+      run:
+        working-directory: ${{ matrix.stage }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: ${{ matrix.stage }}/package-lock.json
+      - run: npm ci
+      - run: npm run check
+
+  gate:
+    if: always()
+    needs: [native, check]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Все проверки завершились успешно
+        env:
+          NATIVE_RESULT: ${{ needs.native.result }}
+          CHECK_RESULT: ${{ needs.check.result }}
+        run: test "$NATIVE_RESULT" = success && test "$CHECK_RESULT" = success
