@@ -63,7 +63,7 @@ export function Field({ name, value, error, disabled, onChange }: FieldProps) {
       )}
       {password && (
         <p id="password-hint" className="field-hint">
-          8–72 символа: A–Z, a–z и цифра.
+          8-72 символа: A-Z, a-z и цифра.
         </p>
       )}
       <p id={`${name}-error`} className="field-error">

@@ -55,7 +55,7 @@ function Layout() {
       '/help': 'помощь',
       '/privacy': 'конфиденциальность',
     };
-    document.title = `Поток — ${titles[location.pathname] ?? 'страница не найдена'}`;
+    document.title = `Поток - ${titles[location.pathname] ?? 'страница не найдена'}`;
     if (!firstRender.current) mainRef.current?.focus();
     firstRender.current = false;
   }, [location.pathname]);
@@ -94,7 +94,7 @@ function Layout() {
         Перейти к содержимому
       </a>
       <header className="site-header">
-        <Link className="brand" to="/login" aria-label="Поток — главная">
+        <Link className="brand" to="/login" aria-label="Поток - главная">
           <span className="brand-icon" aria-hidden="true">
             п
           </span>

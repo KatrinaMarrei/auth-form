@@ -19,7 +19,7 @@ export function validateCredentials({ email, password }) {
     !/\d/.test(password)
   ) {
     errors.password =
-      "Нужно 8–72 символа, заглавная и строчная латинские буквы и цифра.";
+      "Нужно 8-72 символа, заглавная и строчная латинские буквы и цифра.";
   }
   return errors;
 }

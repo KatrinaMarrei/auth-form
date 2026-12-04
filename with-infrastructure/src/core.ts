@@ -38,7 +38,7 @@ export function validateCredentials({ email, password }: Credentials): FieldErro
     !/[a-z]/.test(password) ||
     !/\d/.test(password)
   ) {
-    errors.password = 'Нужно 8–72 символа, заглавная и строчная латинские буквы и цифра.';
+    errors.password = 'Нужно 8-72 символа, заглавная и строчная латинские буквы и цифра.';
   }
   return errors;
 }

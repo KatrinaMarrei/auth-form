@@ -4,7 +4,7 @@ import html from '../../index.html?raw';
 
 it('не имеет автоматически обнаруживаемых нарушений доступности формы', async () => {
   document.documentElement.lang = 'ru';
-  document.title = 'Поток — вход в учебный кабинет';
+  document.title = 'Поток - вход в учебный кабинет';
   document.body.innerHTML = html.slice(
     html.indexOf('<body>') + 6,
     html.indexOf('<script type="module"'),

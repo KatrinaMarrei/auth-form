@@ -84,7 +84,7 @@ function finishLogin(profile, remember) {
   notify(
     stored
       ? "Ты в кабинете. Удачного обучения!"
-      : "Вход выполнен. Хранилище недоступно — сессия действует до перезагрузки.",
+      : "Вход выполнен. Хранилище недоступно - сессия действует до перезагрузки.",
   );
   celebrate();
 }
@@ -212,10 +212,10 @@ function render(focus = true) {
   if (route === "/login") {
     main.innerHTML = loginMarkup;
     bindForm();
-    document.title = "Поток — вход в учебный кабинет";
+    document.title = "Поток - вход в учебный кабинет";
   } else if (route === "/dashboard" && session) {
     main.innerHTML =
-      '<section class="page-panel"><p class="eyebrow">Личный кабинет · демо</p><h1>Рады тебя видеть!</h1><p id="profile-email" class="profile-label"></p><p id="profile-provider"></p><p>Сегодня — хороший день, чтобы узнать что-то новое.</p><div class="dashboard-grid"><article class="course"><span class="badge">Разработка</span><h2>Основы JavaScript</h2><p>Твой следующий урок: функции</p><label for="js-progress">Пройдено 68%</label><progress id="js-progress" max="100" value="68">68%</progress></article><article class="course"><span class="badge">Дизайн</span><h2>Дизайн интерфейсов</h2><p>Твой следующий урок: типографика</p><label for="design-progress">Пройдено 32%</label><progress id="design-progress" max="100" value="32">32%</progress></article></div><p>Прогресс — иллюстрация интерфейса, реальные курсы здесь не подключены.</p><nav aria-label="Действия кабинета"><button class="secondary-button" id="celebrate" type="button">Отметить маленькую победу ✦</button><button class="secondary-button" id="logout" type="button">Выйти</button></nav></section>';
+      '<section class="page-panel"><p class="eyebrow">Личный кабинет · демо</p><h1>Рады тебя видеть!</h1><p id="profile-email" class="profile-label"></p><p id="profile-provider"></p><p>Сегодня - хороший день, чтобы узнать что-то новое.</p><div class="dashboard-grid"><article class="course"><span class="badge">Разработка</span><h2>Основы JavaScript</h2><p>Твой следующий урок: функции</p><label for="js-progress">Пройдено 68%</label><progress id="js-progress" max="100" value="68">68%</progress></article><article class="course"><span class="badge">Дизайн</span><h2>Дизайн интерфейсов</h2><p>Твой следующий урок: типографика</p><label for="design-progress">Пройдено 32%</label><progress id="design-progress" max="100" value="32">32%</progress></article></div><p>Прогресс - иллюстрация интерфейса, реальные курсы здесь не подключены.</p><nav aria-label="Действия кабинета"><button class="secondary-button" id="celebrate" type="button">Отметить маленькую победу ✦</button><button class="secondary-button" id="logout" type="button">Выйти</button></nav></section>';
     element("#profile-email", HTMLElement).textContent = session.profile.email;
     element("#profile-provider", HTMLElement).textContent =
       `Способ входа: ${session.profile.provider}`;
@@ -233,16 +233,16 @@ function render(focus = true) {
       celebrate();
       notify("Каждый шаг имеет значение. Так держать!");
     });
-    document.title = "Поток — личный кабинет";
+    document.title = "Поток - личный кабинет";
   } else {
     const privacy = route === "/privacy";
     const help = route === "/help";
-    main.innerHTML = `<section class="page-panel"><p class="eyebrow">Поток · учебный проект</p><h1>${privacy ? "Твои данные" : help ? "Всегда рядом" : "Страница не найдена"}</h1>${privacy ? "<p>Это демонстрация интерфейса, а не сервис настоящей авторизации. Не вводи реальные пароли.</p><h2>Что сохраняется</h2><p>В браузере хранятся тема, введённая почта и учебный профиль с датой окончания сессии. Пароль не сохраняется и не попадает в адрес страницы.</p><p>Без галочки профиль хранится в sessionStorage до закрытия вкладки. С галочкой — в localStorage до выхода или до истечения семи дней. Это не защищённая серверная сессия.</p><p>Кнопка «Выйти» очищает профиль из обоих хранилищ.</p>" : help ? "<p>В учебном режиме доступ уже есть. Используй данные ниже или демонстрационные кнопки GitHub и Google.</p><h2>Данные для входа</h2><p>Почта: student@potok.dev<br>Пароль: Passw0rd!</p><h2>Если не получается</h2><ul><li>Пароль чувствителен к регистру. Пробелы в пароле не удаляются.</li><li>Восстановление пароля и регистрация в демонстрации не подключены.</li><li>Кнопка темы находится в шапке; все элементы доступны с клавиатуры.</li></ul>" : "<p>Такого адреса здесь нет. Вернись ко входу или в свой кабинет.</p>"}<a class="primary-button" href="#/${session ? "dashboard" : "login"}">${session ? "Вернуться в кабинет" : "Вернуться ко входу"}</a></section>`;
+    main.innerHTML = `<section class="page-panel"><p class="eyebrow">Поток · учебный проект</p><h1>${privacy ? "Твои данные" : help ? "Всегда рядом" : "Страница не найдена"}</h1>${privacy ? "<p>Это демонстрация интерфейса, а не сервис настоящей авторизации. Не вводи реальные пароли.</p><h2>Что сохраняется</h2><p>В браузере хранятся тема, введённая почта и учебный профиль с датой окончания сессии. Пароль не сохраняется и не попадает в адрес страницы.</p><p>Без галочки профиль хранится в sessionStorage до закрытия вкладки. С галочкой - в localStorage до выхода или до истечения семи дней. Это не защищённая серверная сессия.</p><p>Кнопка «Выйти» очищает профиль из обоих хранилищ.</p>" : help ? "<p>В учебном режиме доступ уже есть. Используй данные ниже или демонстрационные кнопки GitHub и Google.</p><h2>Данные для входа</h2><p>Почта: student@potok.dev<br>Пароль: Passw0rd!</p><h2>Если не получается</h2><ul><li>Пароль чувствителен к регистру. Пробелы в пароле не удаляются.</li><li>Восстановление пароля и регистрация в демонстрации не подключены.</li><li>Кнопка темы находится в шапке; все элементы доступны с клавиатуры.</li></ul>" : "<p>Такого адреса здесь нет. Вернись ко входу или в свой кабинет.</p>"}<a class="primary-button" href="#/${session ? "dashboard" : "login"}">${session ? "Вернуться в кабинет" : "Вернуться ко входу"}</a></section>`;
     document.title = privacy
-      ? "Поток — конфиденциальность"
+      ? "Поток - конфиденциальность"
       : help
-        ? "Поток — помощь"
-        : "Поток — страница не найдена";
+        ? "Поток - помощь"
+        : "Поток - страница не найдена";
   }
   if (focus) main.focus();
 }

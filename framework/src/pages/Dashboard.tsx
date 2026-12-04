@@ -13,7 +13,7 @@ export function Dashboard({ notify, celebrate }: DashboardProps) {
       <h1>Рады тебя видеть!</h1>
       <p className="profile-label">{session.profile.email}</p>
       <p>Способ входа: {session.profile.provider}</p>
-      <p>Сегодня — хороший день, чтобы узнать что-то новое.</p>
+      <p>Сегодня - хороший день, чтобы узнать что-то новое.</p>
       <div className="dashboard-grid">
         {[
           {
@@ -42,7 +42,7 @@ export function Dashboard({ notify, celebrate }: DashboardProps) {
           </article>
         ))}
       </div>
-      <p>Прогресс — иллюстрация интерфейса, реальные курсы здесь не подключены.</p>
+      <p>Прогресс - иллюстрация интерфейса, реальные курсы здесь не подключены.</p>
       <nav aria-label="Действия кабинета">
         <button
           className="secondary-button"
