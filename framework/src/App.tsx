@@ -1,3 +1,8 @@
+import { MantineProvider, createTheme } from '@mantine/core';
+import '@mantine/core/styles/baseline.css';
+import '@mantine/core/styles/default-css-variables.css';
+import '@mantine/core/styles/global.css';
+import '@mantine/core/styles/Paper.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { HashRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { loadTheme, SESSION_KEY, setTheme } from './core';
@@ -6,6 +11,12 @@ import { Effects } from './components/Effects';
 import { Login } from './pages/Login';
 import { Dashboard } from './pages/Dashboard';
 import { Information } from './pages/Information';
+
+const uiTheme = createTheme({
+  primaryColor: 'green',
+  fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+  defaultRadius: 'sm',
+});
 
 function Layout() {
   const session = useAuthStore((state) => state.session);
@@ -71,7 +82,7 @@ function Layout() {
     };
   }, [session, signOut, notify]);
   return (
-    <>
+    <MantineProvider theme={uiTheme} forceColorScheme={theme}>
       <a
         className="skip-link"
         href="#main"
@@ -135,7 +146,7 @@ function Layout() {
         </Routes>
       </main>
       <footer className="site-footer">
-        <span>© 2026 Поток · Учиться — значит расти</span>
+        <span>© 2026 Поток · Учебный проект</span>
         <nav className="footer-links" aria-label="Дополнительная навигация">
           <Link to="/privacy">Конфиденциальность</Link>
           <Link to="/help">Помощь</Link>
@@ -145,7 +156,7 @@ function Layout() {
       <p className="toast" role="status" aria-live="polite">
         {toast}
       </p>
-    </>
+    </MantineProvider>
   );
 }
 export function App() {

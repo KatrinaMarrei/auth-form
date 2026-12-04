@@ -1,3 +1,4 @@
+import { TextInput } from '@mantine/core';
 import { useState } from 'react';
 
 interface FieldProps {
@@ -11,7 +12,15 @@ export function Field({ name, value, error, disabled, onChange }: FieldProps) {
   const [visible, setVisible] = useState(false);
   const password = name === 'password';
   const input = (
-    <input
+    <TextInput
+      unstyled
+      classNames={{ input: 'form-input' }}
+      attributes={{
+        input: {
+          'aria-invalid': Boolean(error),
+          'aria-describedby': password ? 'password-hint password-error' : 'email-error',
+        },
+      }}
       id={name}
       name={name}
       type={password ? (visible ? 'text' : 'password') : 'email'}

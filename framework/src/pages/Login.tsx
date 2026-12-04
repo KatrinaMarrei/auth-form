@@ -1,3 +1,4 @@
+import { Button, Paper } from '@mantine/core';
 import { useEffect, useRef, useState, type SubmitEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Field } from '../components/Field';
@@ -75,47 +76,21 @@ export function Login({ notify, celebrate }: LoginProps) {
   };
   return (
     <div className="login-layout">
-      <section className="hero" aria-labelledby="welcome-title">
-        <p className="eyebrow">Твоё пространство для роста</p>
-        <h1 id="welcome-title">
-          Большие идеи
-          <br />
-          начинаются
-          <br />
-          <span>с одного шага.</span>
-        </h1>
-        <p className="hero-copy">
-          Возвращайся к любимым курсам, пробуй новое и двигайся вперёд. В своём темпе.
-        </p>
-        <div className="hero-points">
-          <span>Учись где удобно</span>
-          <span>Следи за прогрессом</span>
-        </div>
-        <div className="scene" aria-hidden="true">
-          <div className="scene-glow"></div>
-          <div className="orbit"></div>
-          <article className="lesson-card">
-            <div className="lesson-icon">&lt;/&gt;</div>
-            <h3>Основы JavaScript</h3>
-            <p>Ещё один шаг к цели</p>
-            <div className="mini-progress"></div>
-          </article>
-          <article className="lesson-card second">
-            <div className="lesson-icon">✦</div>
-            <h3>Дизайн интерфейсов</h3>
-            <p>Создавай то, что любишь</p>
-            <div className="mini-progress"></div>
-          </article>
-          <span className="spark">✧</span>
-        </div>
-        <p className="scene-caption">Маленькие шаги. Большие возможности.</p>
-      </section>
-      <section className="auth-card" aria-labelledby="login-title">
-        <h2 id="login-title">С возвращением</h2>
-        <p className="card-intro">Войди, чтобы продолжить свой путь.</p>
+      <div className="login-heading">
+        <h1 id="login-title">С возвращением</h1>
+        <p>Войдите в учебный кабинет</p>
+      </div>
+      <Paper
+        component="section"
+        className="auth-card"
+        aria-labelledby="login-title"
+        withBorder
+        radius="md"
+      >
         <div className="social-buttons">
           {['GitHub', 'Google'].map((provider) => (
-            <button
+            <Button
+              unstyled
               key={provider}
               type="button"
               className="secondary-button"
@@ -128,7 +103,7 @@ export function Login({ notify, celebrate }: LoginProps) {
                 {provider === 'GitHub' ? '◉' : 'G'}
               </span>
               {provider}
-            </button>
+            </Button>
           ))}
         </div>
         <p className="divider">или с помощью почты</p>
@@ -169,10 +144,10 @@ export function Login({ notify, celebrate }: LoginProps) {
           <p className="message" role="alert" aria-atomic="true">
             {message}
           </p>
-          <button className="primary-button" type="submit" disabled={busy}>
+          <Button unstyled className="primary-button" type="submit" disabled={busy}>
             {busy && <span className="spinner" aria-hidden="true" />}
             {busy ? 'Входим…' : 'Войти в кабинет'}
-          </button>
+          </Button>
         </form>
         <p className="signup-note">
           Впервые здесь? <Link to="/help">Как получить доступ</Link>
@@ -180,7 +155,8 @@ export function Login({ notify, celebrate }: LoginProps) {
         <div className="demo-box">
           <p className="demo-title">Учебный режим</p>
           <p>student@potok.dev · Passw0rd!</p>
-          <button
+          <Button
+            unstyled
             className="text-button"
             type="button"
             disabled={busy}
@@ -194,10 +170,10 @@ export function Login({ notify, celebrate }: LoginProps) {
             }}
           >
             Подставить демоданные
-          </button>
+          </Button>
           <p>Соцсети тоже работают в деморежиме.</p>
         </div>
-      </section>
+      </Paper>
     </div>
   );
 }

@@ -38,6 +38,10 @@ it('показывает ошибки и перемещает фокус к пе
   expect(screen.getByRole('alert')).toHaveTextContent('Проверь выделенные поля.');
   expect(screen.getByLabelText('Электронная почта')).toHaveFocus();
   expect(screen.getByLabelText('Пароль', { exact: true })).toHaveAttribute('aria-invalid', 'true');
+  expect(screen.getByLabelText('Пароль', { exact: true })).toHaveAttribute(
+    'aria-describedby',
+    'password-hint password-error',
+  );
   await user.type(screen.getByLabelText('Электронная почта'), 'a');
   expect(screen.getByLabelText('Электронная почта')).toHaveAttribute('aria-invalid', 'false');
 });

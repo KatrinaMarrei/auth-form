@@ -63,7 +63,7 @@ function celebrate(): void {
     piece.className = 'confetti-piece';
     piece.style.setProperty(
       '--confetti-color',
-      ['#9372ed', '#efb958', '#77b9a2', '#e592bd'][index % 4] ?? '#9372ed',
+      ['#3c8c68', '#d2ad54', '#83b9a0', '#739aa1'][index % 4] ?? '#3c8c68',
     );
     piece.style.setProperty('--confetti-left', `${Math.random() * 100}%`);
     piece.style.setProperty('--confetti-delay', `${Math.random() * 0.5}s`);
